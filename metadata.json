@@ -1,0 +1,8 @@
+{
+  "name": "StrukKita — Pembuat Struk Digital & Printer Thermal",
+  "description": "Aplikasi kasir dan pembuat struk belanja digital praktis dengan cetak langsung printer thermal Bluetooth, auto-draft, riwayat transaksi, serta ekspor PDF dan gambar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

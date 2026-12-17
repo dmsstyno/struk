@@ -1,0 +1,292 @@
+{
+  "entities": {
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Merchant store header, footer, paper width, tax, and auto-download preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Merchant or store display name printed on receipt header.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "storeAddress": {
+          "type": "string",
+          "description": "Store address printed under store name.",
+          "maxLength": 200
+        },
+        "storePhone": {
+          "type": "string",
+          "description": "Store phone or WhatsApp contact.",
+          "maxLength": 32
+        },
+        "footerNote": {
+          "type": "string",
+          "description": "Thank you note or return policy at bottom of receipt.",
+          "maxLength": 160
+        },
+        "paperWidth": {
+          "type": "string",
+          "enum": ["58mm", "80mm"],
+          "description": "Default thermal paper width."
+        },
+        "taxEnabled": {
+          "type": "boolean",
+          "description": "Whether tax is enabled by default."
+        },
+        "taxRate": {
+          "type": "number",
+          "description": "Default tax percentage (0 to 100)."
+        },
+        "autoDownloadFormat": {
+          "type": "string",
+          "enum": ["none", "png", "pdf"],
+          "description": "Automatic file download format upon finalizing receipt."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "storeName",
+        "storeAddress",
+        "storePhone",
+        "footerNote",
+        "paperWidth",
+        "taxEnabled",
+        "taxRate",
+        "autoDownloadFormat",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Prepared product catalog item configured by the store owner for quick receipt entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Product or service name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in IDR."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit label (pcs, kg, porsi, etc.).",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "category": {
+          "type": "string",
+          "description": "Optional product category.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "price",
+        "unit",
+        "category",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReceiptRecord": {
+      "title": "ReceiptRecord",
+      "description": "A digital receipt saved either as an editable draft or a finalized transaction.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptNumber": {
+          "type": "string",
+          "description": "Human-readable receipt number.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "completed"],
+          "description": "Lifecycle status; completed receipts are terminal."
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional draft label or customer order reference.",
+          "maxLength": 80
+        },
+        "storeName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "storeAddress": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "storePhone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "footerNote": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "cashierName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "customerAddress": {
+          "type": "string",
+          "description": "Optional customer address printed on receipt.",
+          "maxLength": 200
+        },
+        "paperWidth": {
+          "type": "string",
+          "enum": ["58mm", "80mm"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Tunai", "QRIS", "Transfer", "Debit/Kredit"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Line items on the receipt (maximum 100 items)."
+        },
+        "discountType": {
+          "type": "string",
+          "enum": ["nominal", "percent"]
+        },
+        "discountValue": {
+          "type": "number"
+        },
+        "taxRate": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "taxAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "changeAmount": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "issuedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "receiptNumber",
+        "status",
+        "title",
+        "storeName",
+        "storeAddress",
+        "storePhone",
+        "footerNote",
+        "cashierName",
+        "customerName",
+        "paperWidth",
+        "paymentMethod",
+        "items",
+        "discountType",
+        "discountValue",
+        "taxRate",
+        "subtotal",
+        "discountAmount",
+        "taxAmount",
+        "total",
+        "paidAmount",
+        "changeAmount",
+        "notes",
+        "issuedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/StoreProfile"
+      },
+      "description": "User's store profile and printer/export settings."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/CatalogProduct"
+      },
+      "description": "Owner's prepared product catalog for fast receipt selection."
+    },
+    "/users/{userId}/receipts/{receiptId}": {
+      "schema": {
+        "$ref": "#/entities/ReceiptRecord"
+      },
+      "description": "User's saved receipt drafts and completed transaction history."
+    }
+  }
+}
